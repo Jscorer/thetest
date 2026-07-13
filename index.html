@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gay Test — Official Personality Quiz</title>
+<meta name="description" content="The internet's most accurate personality quiz. Answer honestly to reveal your true result." />
+<style>
+  :root {
+    --bg: #0f1020;
+    --card: #1a1b2e;
+    --card2: #21233b;
+    --text: #ffffff;
+    --muted: rgba(255,255,255,0.62);
+    --border: rgba(255,255,255,0.12);
+    --accent: #7c5cff;
+    --accent2: #ff5c8a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(124,92,255,0.22), transparent 60%),
+      radial-gradient(1000px 600px at 100% 0%, rgba(255,92,138,0.16), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: 100%; max-width: 620px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  .rainbow-bar {
+    height: 6px;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg,#ff5c5c,#ffb14e,#ffe14e,#4ecb71,#4ea8ff,#a24eff);
+    margin-bottom: 28px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+  .brand .dot { font-size: 20px; }
+  h1 {
+    font-size: 42px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+    background: linear-gradient(90deg,#ff5c8a,#7c5cff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lede { color: var(--muted); font-size: 17px; line-height: 1.5; margin-bottom: 28px; }
+  label { display:block; font-size: 14px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+  input[type=text] {
+    width: 100%;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 16px;
+    padding: 15px 16px;
+    outline: none;
+    transition: border-color .15s ease;
+  }
+  input[type=text]:focus { border-color: var(--accent); }
+  .stats {
+    display: flex;
+    gap: 20px;
+    margin: 24px 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .stats b { color: var(--text); font-size: 18px; display:block; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 28px;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 16px 20px;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(90deg,#7c5cff,#ff5c8a);
+    transition: transform .08s ease, opacity .15s ease;
+    min-height: 44px;
+  }
+  .btn:hover { opacity: .93; }
+  .btn:active { transform: translateY(1px); }
+  .btn.secondary { background: var(--card2); border: 1px solid var(--border); }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; }
+  .progress-head { display:flex; justify-content: space-between; align-items:center; margin-bottom: 18px; color: var(--muted); font-size: 14px; font-weight:600; }
+  .track { height: 8px; width:100%; background: var(--card2); border-radius: 999px; overflow:hidden; margin-bottom: 30px; }
+  .track > span { display:block; height:100%; width:0%; border-radius:999px; background: linear-gradient(90deg,#7c5cff,#ff5c8a); transition: width .35s ease; }
+  .q { font-size: 25px; font-weight: 700; letter-spacing: -0.02em; line-height:1.25; margin-bottom: 24px; }
+  .options { display: grid; gap: 12px; }
+  .opt {
+    text-align: left;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 16px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: border-color .12s ease, background .12s ease, transform .08s ease;
+    min-height: 44px;
+  }
+  .opt:hover { border-color: var(--accent); background: #2a2c49; }
+  .opt:active { transform: translateY(1px); }
+  .analyze { text-align:center; padding: 20px 0; }
+  .spinner {
+    width: 62px; height: 62px; border-radius: 50%;
+    margin: 8px auto 26px;
+    background: conic-gradient(#ff5c5c,#ffb14e,#ffe14e,#4ecb71,#4ea8ff,#a24eff,#ff5c5c);
+    -webkit-mask: radial-gradient(farthest-side, transparent 58%, #000 60%);
+    mask: radial-gradient(farthest-side, transparent 58%, #000 60%);
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .analyze .step { color: var(--muted); font-size: 15px; height: 22px; margin-top: 6px; }
+  .result { text-align:center; }
+  .result .verdict { color: var(--muted); font-size: 15px; font-weight:600; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 10px; }
+  .big {
+    font-size: 96px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg,#ff5c8a,#7c5cff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .result h2 { font-size: 26px; letter-spacing:-0.02em; margin-bottom: 14px; }
+  .result p { color: var(--muted); font-size: 16px; line-height: 1.55; margin-bottom: 8px; }
+  .meter { height: 14px; width:100%; background: var(--card2); border-radius: 999px; overflow:hidden; margin: 22px 0 6px; }
+  .meter > span { display:block; height:100%; width:0%; border-radius:999px; background: linear-gradient(90deg,#ff5c5c,#ffb14e,#ffe14e,#4ecb71,#4ea8ff,#a24eff); transition: width 1s ease; }
+  .foot { margin-top: 26px; color: rgba(255,255,255,0.32); font-size: 12px; text-align:center; }
+  .hidden { display: none; }
+  @media (max-width: 480px) {
+    .card { padding: 26px; }
+    h1 { font-size: 34px; }
+    .big { font-size: 74px; }
+    .q { font-size: 21px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="rainbow-bar"></div>
+
+    <!-- START -->
+    <section id="screen-start">
+      <div class="brand"><span class="dot">🏳️‍🌈</span> The Gay Test</div>
+      <h1>How gay are you, really?</h1>
+      <p class="lede">A quick personality analysis based on your lifestyle, tastes and habits. Answer honestly — the algorithm does the rest.</p>
+      <label for="name">First, what's your name?</label>
+      <input type="text" id="name" placeholder="Enter your name" autocomplete="off" />
+      <div class="stats">
+        <div><b id="takenCount">2,481,930</b> tests taken</div>
+        <div><b>10</b> quick questions</div>
+        <div><b>98%</b> accuracy</div>
+      </div>
+      <button class="btn" id="startBtn" disabled>Start the test →</button>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="screen-quiz" class="hidden">
+      <div class="progress-head">
+        <span id="qCounter">Question 1 of 10</span>
+        <span id="qPct">0%</span>
+      </div>
+      <div class="track"><span id="qBar"></span></div>
+      <div class="q" id="qText">Question</div>
+      <div class="options" id="qOptions"></div>
+    </section>
+
+    <!-- ANALYZE -->
+    <section id="screen-analyze" class="hidden">
+      <div class="analyze">
+        <div class="spinner"></div>
+        <div class="q" style="margin-bottom:6px">Analyzing your answers…</div>
+        <div class="step" id="analyzeStep">Cross-referencing lifestyle data…</div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="hidden">
+      <div class="result">
+        <div class="verdict">Your result</div>
+        <div class="big" id="resultPct">0%</div>
+        <div class="meter"><span id="resultMeter"></span></div>
+        <h2 id="resultTitle">Result</h2>
+        <p id="resultBlurb"></p>
+        <button class="btn secondary" id="againBtn">Take the test again</button>
+      </div>
+    </section>
+
+    <div class="foot">For entertainment purposes • Results are a bit of fun</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var RIGGED_NAME = "eski"; // this name always scores 0%
+
+  var questions = [
+    { q: "How do you usually spend a free weekend?",
+      a: ["Brunch and a long walk", "Gaming or a movie marathon", "Cleaning and reorganizing everything", "Spontaneous road trip"] },
+    { q: "Pick your ideal vacation.",
+      a: ["A buzzing city with great food", "A quiet cabin in the mountains", "Beach resort, all inclusive", "Backpacking somewhere new"] },
+    { q: "What's your go-to style?",
+      a: ["Clean and minimal", "Bold colours and statement pieces", "Comfy hoodie and joggers", "Whatever's on top of the pile"] },
+    { q: "Your music of choice right now?",
+      a: ["Pop and dance anthems", "Indie and alternative", "Hip-hop and R&B", "Rock and metal"] },
+    { q: "How do you take your coffee?",
+      a: ["Oat milk latte, obviously", "Black, no nonsense", "Iced with extra syrup", "I'm a tea person"] },
+    { q: "Pick a weekend hobby.",
+      a: ["Cooking something ambitious", "Hitting the gym", "Photography or art", "Watching sport"] },
+    { q: "Ideal Friday night?",
+      a: ["Dinner party with friends", "Night out dancing", "Cosy night in", "Late-night drive"] },
+    { q: "How tidy is your living space?",
+      a: ["Spotless and aesthetic", "Organized chaos", "Lived-in and comfy", "Let's not talk about it"] },
+    { q: "Choose a pet.",
+      a: ["A fluffy cat", "A loyal dog", "Something low-maintenance", "No pets for me"] },
+    { q: "Pick a comfort food.",
+      a: ["Fresh pasta", "A big burger", "Sushi", "Anything with cheese"] }
+  ];
+
+  var analyzeSteps = [
+    "Cross-referencing lifestyle data…",
+    "Calibrating taste profile…",
+    "Comparing to 2.4M results…",
+    "Running final calculation…"
+  ];
+
+  var el = function (id) { return document.getElementById(id); };
+  var show = function (id) {
+    ["screen-start","screen-quiz","screen-analyze","screen-result"].forEach(function (s) {
+      el(s).classList.add("hidden");
+    });
+    el(id).classList.remove("hidden");
+  };
+
+  var userName = "";
+  var idx = 0;
+
+  var nameInput = el("name");
+  var startBtn = el("startBtn");
+
+  nameInput.addEventListener("input", function () {
+    startBtn.disabled = nameInput.value.trim().length === 0;
+  });
+  nameInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && nameInput.value.trim().length > 0) startBtn.click();
+  });
+
+  startBtn.addEventListener("click", function () {
+    userName = nameInput.value.trim();
+    idx = 0;
+    show("screen-quiz");
+    renderQuestion();
+  });
+
+  function renderQuestion() {
+    var item = questions[idx];
+    el("qCounter").textContent = "Question " + (idx + 1) + " of " + questions.length;
+    var pct = Math.round((idx / questions.length) * 100);
+    el("qPct").textContent = pct + "%";
+    el("qBar").style.width = pct + "%";
+    el("qText").textContent = item.q;
+    var box = el("qOptions");
+    box.innerHTML = "";
+    item.a.forEach(function (opt) {
+      var b = document.createElement("button");
+      b.className = "opt";
+      b.textContent = opt;
+      b.addEventListener("click", next);
+      box.appendChild(b);
+    });
+  }
+
+  function next() {
+    idx++;
+    if (idx < questions.length) {
+      renderQuestion();
+    } else {
+      el("qPct").textContent = "100%";
+      el("qBar").style.width = "100%";
+      runAnalyze();
+    }
+  }
+
+  function runAnalyze() {
+    show("screen-analyze");
+    var i = 0;
+    el("analyzeStep").textContent = analyzeSteps[0];
+    var t = setInterval(function () {
+      i++;
+      if (i < analyzeSteps.length) {
+        el("analyzeStep").textContent = analyzeSteps[i];
+      } else {
+        clearInterval(t);
+        showResult();
+      }
+    }, 850);
+  }
+
+  function showResult() {
+    var isRigged = userName.trim().toLowerCase() === RIGGED_NAME;
+    var pct = isRigged ? 0 : 100;
+    show("screen-result");
+
+    el("resultPct").textContent = pct + "% gay";
+    if (pct === 100) {
+      el("resultTitle").textContent = "Certified 100% Gay 🏳️‍🌈";
+      el("resultBlurb").innerHTML = "The results are in, " + escapeHtml(userName) +
+        " — and they're crystal clear. Your taste, your vibe, your whole energy scored a flawless <b>100%</b>. " +
+        "The algorithm has never been more confident. Absolutely fabulous. 💅";
+    } else {
+      el("resultTitle").textContent = "0% Gay — Certified Straight 📏";
+      el("resultBlurb").innerHTML = "Well, " + escapeHtml(userName) +
+        ", the algorithm ran the numbers three times just to be sure. You came back an incredibly rare <b>0%</b>. " +
+        "Statistically almost impossible. Congratulations, you broke the test.";
+    }
+
+    // animate the meter
+    var meter = el("resultMeter");
+    meter.style.width = "0%";
+    setTimeout(function () { meter.style.width = pct + "%"; }, 80);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>\"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  el("againBtn").addEventListener("click", function () {
+    nameInput.value = "";
+    startBtn.disabled = true;
+    show("screen-start");
+    nameInput.focus();
+  });
+
+  // little live-count flourish for believability
+  var base = 2481930;
+  setInterval(function () {
+    base += Math.floor(Math.random() * 3) + 1;
+    var node = el("takenCount");
+    if (node) node.textContent = base.toLocaleString("en-US");
+  }, 2500);
+})();
+</script>
+</body>
+</html>
